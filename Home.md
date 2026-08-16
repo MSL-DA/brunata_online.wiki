@@ -1,1 +1,1 @@
-Welcome to the brunata_online wiki!
+Welcome to the Brunata Online wiki!
