@@ -1,10 +1,10 @@
 # Using the sensors in Home Assistant
 
-> **TL;DR:** Each Brunata meter is a single sensor with state class `total_increasing` — the value is the **cumulative** reading (same number as on the physical meter), not a per-period usage value. Sensors update once an hour. Water and energy meters can be added to the Energy dashboard; heat cost allocators (points) can't, but work fine as regular sensors.
+> **TL;DR:** Each Brunata meter is a single sensor with state class `total_increasing` — the value is the **cumulative** reading (same number as on the physical meter), not a per-period usage value. The integration itself polls once an hour, but how often *new* data actually appears depends on your property's metering setup (e.g. wM-Bus vs. LoRaWAN) — this can range from several times a day to less often. Water and energy meters can be added to the Energy dashboard; heat cost allocators (points) can't, but work fine as regular sensors.
 
 Each Brunata meter is exposed as a single sensor entity with state class `total_increasing`. That means the sensor's state is always the **cumulative meter reading** — the same number you'd see on the physical meter or in the Brunata Online app — not a per-period usage value. Home Assistant derives usage (consumption per hour/day/month) from that cumulative value automatically, wherever that's supported.
 
-Meters are updated once an hour. Brunata's own backend typically only publishes a new reading once a day, so it's normal for the sensor's value to stay flat for long stretches between updates — that's expected, not a fault.
+The integration polls Brunata once an hour, but that doesn't mean new data arrives every hour. How often Brunata itself actually has a new reading to hand back depends on the metering setup in your specific property — for example whether the meters report over wM-Bus or LoRaWAN — and can vary from several times a day down to just once in a while. So the sensor's value staying flat between some updates is normal and expected, not a fault; it simply reflects how often your building's meters have reported in.
 
 ---
 
@@ -14,14 +14,14 @@ This is the part that tends to look like a bug but isn't.
 
 The sensor's **state** (the number shown on the entity itself) reflects the real, current cumulative reading as soon as the integration successfully fetches data — that part is correct immediately.
 
-**Consumption graphs are a different story.** Both the Energy dashboard and any chart showing "usage" (rather than the raw cumulative value) work by taking the *difference* between two consecutive readings of the sensor. Right after you add the integration, Home Assistant has only seen **one** reading — there is nothing yet to subtract it from. Until the coordinator captures a second reading (the next hourly update, assuming Brunata itself has published new data), any consumption-based graph or bar chart will show 0, even though the underlying sensor already has a real, non-zero value.
+**Consumption graphs are a different story.** Both the Energy dashboard and any chart showing "usage" (rather than the raw cumulative value) work by taking the *difference* between two consecutive readings of the sensor. Right after you add the integration, Home Assistant has only seen **one** reading — there is nothing yet to subtract it from. Until Brunata publishes a second reading and the coordinator picks it up, any consumption-based graph or bar chart will show 0, even though the underlying sensor already has a real, non-zero value. How long that takes depends on your property's metering setup — it could be within the same hour if your meters report frequently, or take longer if they don't.
 
 | What | Status right after setup |
 |---|---|
 | Entity state (reading) | ✅ Correct immediately |
 | Consumption graph / Energy dashboard bars | ⏳ Shows 0 until a 2nd reading exists (typically within 24 hours) |
 
-No action is needed on your part — this resolves itself as soon as enough history has accumulated.
+No action is needed on your part — this resolves itself as soon as Brunata publishes a new reading and enough history has accumulated.
 
 ---
 
@@ -33,7 +33,7 @@ No action is needed on your part — this resolves itself as soon as enough hist
 | Energy | `kWh` / `MWh` | `energy` | ✅ Yes |
 | Heat cost allocator (radiator) | `pts` (points) | *none* | ❌ No |
 
-**Heat cost allocators cannot be added to the Energy dashboard.** They're excluded on purpose, not as a limitation of this integration: Brunata reports heat cost allocators in unitless "points," not in a physical energy unit like kWh, GJ, or m³. Home Assistant's Energy dashboard only accepts sources with a recognised device class and a matching physical unit, so there is no source category a points-based sensor could be assigned to. These meters still work perfectly as regular sensors — see the section below — they just live outside the Energy dashboard.
+**Heat cost allocators cannot be added to the Energy dashboard.** They're excluded on purpose, not as a limitation of this integration: Brunata reports heat cost allocators in unitless "points," not in a physical energy unit like kWh, or m³. Home Assistant's Energy dashboard only accepts sources with a recognised device class and a matching physical unit, so there is no source category a points-based sensor could be assigned to. These meters still work perfectly as regular sensors — see the section below — they just live outside the Energy dashboard.
 
 ### Adding a water or energy meter to the Energy dashboard
 
