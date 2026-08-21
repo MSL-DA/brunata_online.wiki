@@ -8,7 +8,7 @@ The integration polls Brunata once an hour, but that doesn't mean new data arriv
 
 ---
 
-## 💡 Graph shows 0 right after setup?
+## Graph shows 0 right after setup?
 
 This is the part that tends to look like a bug but isn't.
 
@@ -25,7 +25,7 @@ No action is needed on your part — this resolves itself as soon as Brunata pub
 
 ---
 
-## ⚡ Which sensors can go in the Energy dashboard
+## Which sensors can go in the Energy dashboard
 
 | Meter type | Unit | Device class | Works in Energy dashboard? |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Home Assistant will then show your Brunata consumption alongside any other confi
 
 ---
 
-## 📊 Using any meter without the Energy dashboard
+## Using any meter without the Energy dashboard
 
 Every Brunata sensor — including heat cost allocators — is a completely normal Home Assistant sensor entity and can be used anywhere a sensor can:
 
