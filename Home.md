@@ -2,11 +2,11 @@
 
 A custom Home Assistant integration for **Brunata Online** accounts — track water, energy, and heat cost allocator meters directly in your dashboard, fully automatically.
 
-📥 [Installation & setup](https://github.com/MSL-DA/brunata_online#-installation) · 📊 [Using the sensors](https://github.com/MSL-DA/brunata_online/wiki/Using-the-sensors) · 🔌 [Sensor availability](https://github.com/MSL-DA/brunata_online/wiki/Sensor-availability) · 🐛 [Report an issue](https://github.com/MSL-DA/brunata_online/issues)
+[Installation & setup](https://github.com/MSL-DA/brunata_online#-installation) · [Using the sensors](https://github.com/MSL-DA/brunata_online/wiki/Using-the-sensors) · [Sensor availability](https://github.com/MSL-DA/brunata_online/wiki/Sensor-availability) · [Report an issue](https://github.com/MSL-DA/brunata_online/issues)
 
 ---
 
-## ✨ What this integration does
+## What this integration does
 
 - Automatically discovers all meters on your Brunata Online account
 - Supports water (`m³`, `l`), energy (`kWh`, `MWh`), and heat cost allocator (`units`) meters
@@ -18,7 +18,7 @@ For installation instructions and general setup, see the [README](https://github
 
 ---
 
-## 📚 Wiki pages
+## Wiki pages
 
 | Page | What it covers |
 |---|---|
@@ -29,7 +29,7 @@ More pages will be added here as they're written — check back for troubleshoot
 
 ---
 
-## 🔗 Elsewhere
+## Elsewhere
 
 - [Source code](https://github.com/MSL-DA/brunata_online)
 - [Open issues](https://github.com/MSL-DA/brunata_online/issues)
