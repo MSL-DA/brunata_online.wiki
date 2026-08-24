@@ -31,7 +31,7 @@ No action is needed on your part — this resolves itself as soon as Brunata pub
 |---|---|---|---|
 | Water | `m³` / `l` | `water` | ✅ Yes |
 | Energy | `kWh` / `MWh` | `energy` | ✅ Yes |
-| Heat cost allocator (radiator) | `pts` (points) | *none* | ❌ No |
+| Heat cost allocator (radiator) | `units` | *none* | ❌ No |
 
 **Heat cost allocators cannot be added to the Energy dashboard.** They're excluded on purpose, not as a limitation of this integration: Brunata reports heat cost allocators in unitless "points," not in a physical energy unit like kWh, or m³. Home Assistant's Energy dashboard only accepts sources with a recognised device class and a matching physical unit, so there is no source category a points-based sensor could be assigned to. These meters still work perfectly as regular sensors — see the section below — they just live outside the Energy dashboard.
 
