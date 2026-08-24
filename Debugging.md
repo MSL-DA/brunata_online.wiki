@@ -50,9 +50,10 @@ What remains is the room labels you have in Brunata Online and your meter readin
 
 Home Assistant downloads a file named `home-assistant_brunata_<timestamp>.log` when you turn it off. It covers everything logged while debug logging was on — including lines from other integrations, not only Brunata's.
 
-### Important: nothing is logged between updates
-
-**This is the part that makes people think the button is broken.** The integration only writes to the log when it fetches data from Brunata, and it does that once an hour, at 59 minutes and 30 seconds past. Turn debug logging on at ten past the hour and the log stays silent for the next fifty minutes. That is not a fault — there is simply nothing happening.
+> [!NOTE]  
+> **Nothing is logged between updates**
+>
+> This is the part that makes people think the button is broken. The integration only writes to the log when it fetches data from Brunata, and it does that once an hour, at 59 minutes and 30 seconds past. Turn debug logging on at ten past the hour and the log stays silent for the next fifty minutes. That is not a fault — there is simply nothing happening.
 
 To force an update immediately:
 
