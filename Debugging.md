@@ -75,10 +75,7 @@ If you see those, debug logging is working. Now reproduce whatever you were inve
 
 ### What the debug log contains
 
-No password and no tokens are ever written to the log. Meter IDs, meter types, raw unit indexes and readings are. Your meter number appears only in the line logged when a meter is replaced.
-
-> [!NOTE]  
-> If you add the integration or re-authenticate *while* debug logging is on, your **email address** is written to the log. If that matters to you, turn debug logging off before logging in, or remove those lines before attaching the file.
+No password, no tokens and no email address are ever written to the log. Meter IDs, meter types, raw unit indexes and readings are. Your meter number appears only in the line logged when a meter is replaced.
 
 ## Debug logging that survives a restart
 
