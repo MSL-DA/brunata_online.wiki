@@ -13,7 +13,7 @@ A custom Home Assistant integration for **Brunata Online** accounts — track wa
 - Supports water (`m³`, `l`), energy (`kWh`, `MWh`), and heat cost allocator (`units`) meters
 - Groups sensors under devices for a clean dashboard
 - Uses standard Home Assistant device classes and state classes, with full Long Term Statistics support
-- Polls hourly via `DataUpdateCoordinator`, scheduled every hour
+- Polls hourly via `DataUpdateCoordinator`, scheduled every hour at xx:59:30
 
 For installation instructions and general setup, see the [README](https://github.com/MSL-DA/brunata_online#readme). This wiki covers usage details that go beyond what fits in the README.
 
