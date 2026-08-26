@@ -9,8 +9,8 @@ A custom Home Assistant integration for **Brunata Online** accounts — track wa
 
 ## What this integration does
 
-- Automatically discovers all meters on your Brunata Online account
-- Supports water, energy and heat cost allocator meters
+- Automatically discovers all supported meters on your Brunata Online account
+- Supports water and heat cost allocator meters
 - Names devices after the placement you set in Brunata Online, so a meter appears as `Water - Bathroom (Cold)` rather than a serial number
 - Groups sensors under devices for a clean dashboard
 - Uses standard Home Assistant device classes and state classes, with full Long Term Statistics support
