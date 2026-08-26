@@ -74,8 +74,9 @@ stopped happening.
 | Meter type | Unit | Device class | Works in Energy dashboard? |
 |---|---|---|---|
 | Water | `m³` / `liter` | `water` | ✅ Yes |
-| Energy | `Wh` / `kWh` / `MWh` / `J` / `kJ` / `MJ` / `GJ` / `Kcal` / `Mcal` / `GCal` | `energy` | ✅ Yes |
 | Heat cost allocator (radiator) | `units` | *none* | ❌ No |
+
+Those two are the only meter types the integration creates entities for. If a meter you expect is missing from Home Assistant, that is why — see [Debugging](https://github.com/MSL-DA/brunata_online/wiki/Debugging) for the log line that names it.
 
 **Heat cost allocators cannot be added to the Energy dashboard.** They're excluded on purpose, not as a limitation of this integration: Brunata reports heat cost allocators in unitless allocation units, not in a physical energy unit like kWh or m³. Home Assistant's Energy dashboard only accepts sources with a recognised device class and a matching physical unit, so there is no source category such a sensor could be assigned to. These meters still work perfectly as regular sensors — see the section below — they just live outside the Energy dashboard.
 
