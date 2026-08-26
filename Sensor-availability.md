@@ -77,10 +77,10 @@ entities:
 > **Finding your entity ID**
 >
 > Home Assistant builds it from the device name, so it follows the placement
-> label: a meter shown as `Water - Koldt vand` becomes
-> `sensor.water_koldt_vand_consumption`, and one without a placement becomes
-> `sensor.water_7822808_consumption`. Look yours up under **Developer Tools →
-> States** rather than guessing.
+> label: a meter shown as `Water - Bathroom (Cold)` becomes
+> `sensor.water_bathroom_cold_consumption`, and one without a placement
+> becomes `sensor.water_7822808_consumption`. Look yours up under **Developer
+> Tools → States** rather than guessing.
 >
 > The ID is fixed when the entity is first created. Renaming a meter in Brunata
 > Online updates the device name on the next poll, but not the entity ID.
