@@ -12,9 +12,10 @@ A debug log is a recording of what the integration *did* over a period of time. 
 | --- | --- |
 | A meter is missing, or has the wrong name, unit or number of decimals | Diagnostics |
 | A sensor shows the wrong value, or a value that stopped updating | Diagnostics |
+| A warning about a meter "reporting a decrease" | Neither — see [A sensor stopped updating](https://github.com/MSL-DA/brunata_online/wiki/Using-the-sensors#a-sensor-stopped-updating-and-theres-a-warning-in-the-log) |
 | Setup fails, or the integration keeps asking you to log in again | Debug log |
 | The integration fails to start after a Home Assistant update | Debug log |
-| A warning in the log that you don't understand | Debug log, plus the warning itself |
+| Any other warning in the log that you don't understand | Debug log, plus the warning itself |
 | Anything you can't categorise | Both |
 
 ## Downloading diagnostics
