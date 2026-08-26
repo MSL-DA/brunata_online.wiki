@@ -40,11 +40,6 @@ dataset that is meant to span years. Holding the last known value costs nothing
 by comparison: meters report infrequently anyway, so a held value is usually
 still the correct one.
 
-Meters that measure rather than count — temperature, humidity, CO₂, pressure,
-flow — use `state_class: measurement` instead. They are recorded in Long Term
-Statistics too, as min/max/mean rather than a sum, and the same reasoning
-applies: a gap can't be filled in afterwards.
-
 ---
 
 ## Telling stale data from fresh data
