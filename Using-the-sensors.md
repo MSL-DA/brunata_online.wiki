@@ -4,8 +4,6 @@
 
 Each Brunata meter is exposed as a single sensor entity. Meters that count — water, energy and heat cost allocators — get state class `total_increasing`, which means the sensor's state is always the **cumulative meter reading**: the same number you'd see on the physical meter or in the Brunata Online app, not a per-period usage value. Home Assistant derives usage (consumption per hour/day/month) from that cumulative value automatically, wherever that's supported.
 
-Brunata also reports meters that measure rather than count — temperature, humidity, CO₂, pressure, flow. Those get state class `measurement`, because their readings go down as readily as up and a cumulative total of them would be meaningless. They're recorded in Long Term Statistics too, as min/max/mean instead of a sum.
-
 The integration polls Brunata once an hour, but that doesn't mean new data arrives every hour. How often Brunata itself actually has a new reading to hand back depends on the metering setup in your specific property — for example whether the meters report over wM-Bus or LoRaWAN — and can vary from several times a day down to just once in a while. So the sensor's value staying flat between some updates is normal and expected, not a fault; it simply reflects how often your building's meters have reported in.
 
 ---
@@ -76,14 +74,10 @@ stopped happening.
 | Meter type | Unit | Device class | Works in Energy dashboard? |
 |---|---|---|---|
 | Water | `m³` / `liter` | `water` | ✅ Yes |
-| Gas | `m³` | `gas` | ✅ Yes |
 | Energy | `Wh` / `kWh` / `MWh` / `J` / `kJ` / `MJ` / `GJ` / `Kcal` / `Mcal` / `GCal` | `energy` | ✅ Yes |
 | Heat cost allocator (radiator) | `units` | *none* | ❌ No |
-| Temperature, humidity, CO₂, pressure, flow | as Brunata states it | *none* | ❌ No |
 
 **Heat cost allocators cannot be added to the Energy dashboard.** They're excluded on purpose, not as a limitation of this integration: Brunata reports heat cost allocators in unitless allocation units, not in a physical energy unit like kWh or m³. Home Assistant's Energy dashboard only accepts sources with a recognised device class and a matching physical unit, so there is no source category such a sensor could be assigned to. These meters still work perfectly as regular sensors — see the section below — they just live outside the Energy dashboard.
-
-The same applies to temperature, humidity and the other measuring meters, for the more obvious reason that they aren't consumption at all.
 
 ### Adding a water or energy meter to the Energy dashboard
 
