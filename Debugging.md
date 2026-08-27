@@ -10,7 +10,8 @@ A debug log is a recording of what the integration *did* over a period of time. 
 
 | What you're seeing | What to attach |
 | --- | --- |
-| A meter is missing, or has the wrong name, unit or number of decimals | Diagnostics |
+| A meter is missing from Home Assistant entirely | Debug log — see [Why a meter might be missing](#why-a-meter-might-be-missing) |
+| A meter is there but has the wrong name, unit or number of decimals | Diagnostics |
 | A sensor shows the wrong value, or a value that stopped updating | Diagnostics |
 | A warning about a meter "reporting a decrease" | Neither — see [A sensor stopped updating](https://github.com/MSL-DA/brunata_online/wiki/Using-the-sensors#a-sensor-stopped-updating-and-theres-a-warning-in-the-log) |
 | Setup fails, or the integration keeps asking you to log in again | Debug log |
@@ -51,7 +52,7 @@ What remains is the room labels you have in Brunata Online and your meter readin
 
 Home Assistant downloads a file named `home-assistant_brunata_<timestamp>.log` when you turn it off. It covers everything logged while debug logging was on — including lines from other integrations, not only Brunata's.
 
-> [!NOTE]  
+> [!NOTE]
 > **Nothing is logged between updates**
 >
 > This is the part that makes people think the button is broken. The integration only writes to the log when it fetches data from Brunata, and it does that once an hour, at 59 minutes and 30 seconds past. Turn debug logging on at ten past the hour and the log stays silent for the next fifty minutes. That is not a fault — there is simply nothing happening.
@@ -73,6 +74,43 @@ DEBUG (MainThread) [custom_components.brunata] Finished fetching brunata data in
 ```
 
 If you see those, debug logging is working. Now reproduce whatever you were investigating.
+
+### Why a meter might be missing
+
+Compare the two counts in the lines above:
+
+```
+Brunata returned 8 raw item(s)
+Parsed 8 meters from Brunata
+```
+
+When they match, every meter Brunata sent became a sensor. When the second
+number is lower, some were skipped, and each one is named on its own line:
+
+```
+INFO (MainThread) [custom_components.brunata.api] Meter 9912345 has meterType 7,
+which this integration does not support, so no entity is created for it.
+Supported types are [1, 2]. If this meter measures water, heat or energy
+consumption, please paste this line into
+https://github.com/MSL-DA/brunata_online/issues/39 — that code is exactly what
+is needed to add support.
+```
+
+Brunata identifies each meter by a numeric type, and the integration only
+creates entities for the codes it has seen on a real account: `1` for heat cost
+allocators and `2` for water. Anything else is skipped rather than guessed at.
+
+If a meter you expect is missing, that line contains everything needed to add
+it — paste it into
+[issue #39](https://github.com/MSL-DA/brunata_online/issues/39) and say what
+the meter physically is.
+
+Note that this is logged at INFO, not DEBUG, so it appears in your normal log
+as well. It is written once per meter per restart, not on every poll.
+
+A skipped meter will **not** appear in a diagnostics report: it is dropped
+before the integration builds its list of meters, so there is nothing in the
+snapshot to look at. The debug log is the only place it shows up.
 
 ### What the debug log contains
 
