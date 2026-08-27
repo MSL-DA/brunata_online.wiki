@@ -1,8 +1,8 @@
 # Using the sensors in Home Assistant
 
-> **TL;DR:** Each Brunata meter is a single sensor. Meters that count — water, energy, heat cost allocators — use state class `total_increasing`, so the value is the **cumulative** reading (same number as on the physical meter), not a per-period usage value. The integration itself polls once an hour, but how often *new* data actually appears depends on your property's metering setup (e.g. wM-Bus vs. LoRaWAN) — this can range from several times a day to less often. Water and energy meters can be added to the Energy dashboard; heat cost allocators (`units`) can't, but work fine as regular sensors.
+> **TL;DR:** Each Brunata meter is a single sensor with state class `total_increasing`, so the value is the **cumulative** reading (same number as on the physical meter), not a per-period usage value. The integration itself polls once an hour, but how often *new* data actually appears depends on your property's metering setup (e.g. wM-Bus vs. LoRaWAN) — this can range from several times a day to less often. Water meters can be added to the Energy dashboard; heat cost allocators (`units`) can't, but work fine as regular sensors.
 
-Each Brunata meter is exposed as a single sensor entity. Meters that count — water, energy and heat cost allocators — get state class `total_increasing`, which means the sensor's state is always the **cumulative meter reading**: the same number you'd see on the physical meter or in the Brunata Online app, not a per-period usage value. Home Assistant derives usage (consumption per hour/day/month) from that cumulative value automatically, wherever that's supported.
+Each Brunata meter is exposed as a single sensor entity with state class `total_increasing`, which means the sensor's state is always the **cumulative meter reading**: the same number you'd see on the physical meter or in the Brunata Online app, not a per-period usage value. Home Assistant derives usage (consumption per hour/day/month) from that cumulative value automatically, wherever that's supported.
 
 The integration polls Brunata once an hour, but that doesn't mean new data arrives every hour. How often Brunata itself actually has a new reading to hand back depends on the metering setup in your specific property — for example whether the meters report over wM-Bus or LoRaWAN — and can vary from several times a day down to just once in a while. So the sensor's value staying flat between some updates is normal and expected, not a fault; it simply reflects how often your building's meters have reported in.
 
@@ -73,21 +73,21 @@ stopped happening.
 
 | Meter type | Unit | Device class | Works in Energy dashboard? |
 |---|---|---|---|
-| Water | `m³` / `liter` | `water` | ✅ Yes |
+| Water | `m³` | `water` | ✅ Yes |
 | Heat cost allocator (radiator) | `units` | *none* | ❌ No |
 
 Those two are the only meter types the integration creates entities for. If a meter you expect is missing from Home Assistant, that is why — see [Debugging](https://github.com/MSL-DA/brunata_online/wiki/Debugging) for the log line that names it.
 
 **Heat cost allocators cannot be added to the Energy dashboard.** They're excluded on purpose, not as a limitation of this integration: Brunata reports heat cost allocators in unitless allocation units, not in a physical energy unit like kWh or m³. Home Assistant's Energy dashboard only accepts sources with a recognised device class and a matching physical unit, so there is no source category such a sensor could be assigned to. These meters still work perfectly as regular sensors — see the section below — they just live outside the Energy dashboard.
 
-### Adding a water or energy meter to the Energy dashboard
+### Adding a water meter to the Energy dashboard
 
 1. Go to **Settings** → **Dashboards** → **Energy**
-2. Under the relevant section (**Electricity grid** or **Water consumption**), click **Add**
+2. Under **Water consumption**, click **Add**
 3. Select the matching Brunata sensor from the list
 4. Save
 
-Home Assistant will then show your Brunata consumption alongside any other configured energy sources, with automatic day/week/month/year breakdowns.
+Home Assistant will then show your water consumption alongside any other configured sources, with automatic day/week/month/year breakdowns.
 
 ---
 
@@ -97,7 +97,7 @@ Every Brunata sensor — including heat cost allocators — is a completely norm
 
 - **History graph card** or **Statistics graph card** on a regular dashboard, to show the trend over time
 - **Entities card** or **Gauge card**, to show the current cumulative reading
-- **Statistics** page (**Developer Tools** → **Statistics**, or **Settings** → **System** → **Statistics** depending on your HA version) — every Brunata sensor is recorded as long-term statistics regardless of whether it's linked to the Energy dashboard, whether it's `total_increasing` (recorded as a sum) or `measurement` (recorded as min/max/mean)
+- **Statistics** page (**Developer Tools** → **Statistics**, or **Settings** → **System** → **Statistics** depending on your HA version) — every Brunata sensor is recorded as long-term statistics regardless of whether it's linked to the Energy dashboard
 - Automations and templates, e.g. to alert on unusually high daily consumption, using the `statistics` or `history_stats` integration against the sensor
 
-This applies equally to water/energy meters and to heat cost allocators — the only thing heat cost allocators can't do is appear specifically inside the Energy dashboard's own summary views.
+This applies equally to water meters and heat cost allocators — the only thing heat cost allocators can't do is appear specifically inside the Energy dashboard's own summary views.
