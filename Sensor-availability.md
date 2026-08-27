@@ -26,9 +26,9 @@ replaced.
 
 ## Why a failed poll doesn't make sensors unavailable
 
-Meters that count — water, energy and heat cost allocators — use
-`state_class: total_increasing`, which feeds Home Assistant's Long Term
-Statistics: the data behind the Energy dashboard and long-range history.
+Brunata sensors use `state_class: total_increasing`, which feeds Home
+Assistant's Long Term Statistics: the data behind the Energy dashboard and
+long-range history.
 
 Long Term Statistics are written as the state changes. If a sensor goes
 `unavailable`, no statistics are recorded for that period, and **the gap cannot
