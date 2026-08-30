@@ -116,21 +116,6 @@ snapshot to look at. The debug log is the only place it shows up.
 
 No password, no tokens and no email address are ever written to the log. Meter IDs, meter types, raw unit indexes and readings are. Your meter number appears only in the line logged when a meter is replaced.
 
-## Debug logging that survives a restart
-
-The button above is tied to a session and turns itself off when Home Assistant restarts. It also can't capture what happens during startup, which is exactly when a failure to load shows up.
-
-For those cases, add this to `configuration.yaml` and restart:
-
-```yaml
-logger:
-  default: warning
-  logs:
-    custom_components.brunata: debug
-```
-
-This stays on until you remove it, and it captures the integration from the moment Home Assistant starts. Remember to take it out again — debug logging is noisy and will fill your log file.
-
 You can then download the full log from **Settings** → **System** → **Logs** → **Download logs**.
 
 ## Reporting a problem
