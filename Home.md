@@ -1,6 +1,6 @@
 # Brunata Online — Wiki
 
-A custom Home Assistant integration for **Brunata Online** accounts — track water meters and heat cost allocators directly in your dashboard, fully automatically.
+A custom Home Assistant integration for **Brunata Online** accounts — track water meters, heat cost allocators and electricity meters directly in your dashboard, fully automatically.
 
 [Installation & setup](https://github.com/MSL-DA/brunata_online#-installation) · [Using the sensors](https://github.com/MSL-DA/brunata_online/wiki/Using-the-sensors) · [Sensor availability](https://github.com/MSL-DA/brunata_online/wiki/Sensor-availability) · [Debugging](https://github.com/MSL-DA/brunata_online/wiki/Debugging) · [Report an issue](https://github.com/MSL-DA/brunata_online/issues)
 
@@ -9,11 +9,11 @@ A custom Home Assistant integration for **Brunata Online** accounts — track wa
 ## What this integration does
 
 - Automatically discovers all supported meters on your Brunata Online account
-- Supports water and heat cost allocator meters
-- Names devices after the placement you set in Brunata Online, so a meter appears as `Water - Bathroom (Cold)` rather than a serial number
+- Supports water, heat cost allocator and electricity meters
+- Names devices after the placement you set in Brunata Online, so a meter appears as `Water - Bathroom (Cold)` rather than its bare meter ID
 - Groups sensors under devices for a clean dashboard
 - Uses standard Home Assistant device classes and state classes, with full Long Term Statistics support
-- Polls Brunata once an hour via `DataUpdateCoordinator`, at xx:59:30 — how often a *new* reading appears depends on the meter's own reporting interval, not on this schedule
+- Polls Brunata once an hour at a fixed time between xx:58:30 and xx:59:30, chosen automatically per installation and unchanged afterwards — how often a *new* reading appears depends on the meter's own reporting interval, not on this schedule
 
 For installation instructions and general setup, see the [README](https://github.com/MSL-DA/brunata_online#readme). This wiki covers usage details that go beyond what fits in the README.
 
