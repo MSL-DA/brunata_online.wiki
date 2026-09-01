@@ -55,7 +55,7 @@ Home Assistant downloads a file named `home-assistant_brunata_<timestamp>.log` w
 > [!NOTE]
 > **Nothing is logged between updates**
 >
-> This is the part that makes people think the button is broken. The integration only writes to the log when it fetches data from Brunata, and it does that once an hour, at 59 minutes and 30 seconds past. Turn debug logging on at ten past the hour and the log stays silent for the next fifty minutes. That is not a fault — there is simply nothing happening.
+> This is the part that makes people think the button is broken. The integration only writes to the log when it fetches data from Brunata, and it does that once an hour, at a fixed time between 58 minutes 30 seconds and 59 minutes 30 seconds past — the exact second is chosen automatically per installation and stays the same afterwards. Turn debug logging on right after that window and the log stays silent for most of the next hour. That is not a fault — there is simply nothing happening.
 
 To force an update immediately:
 
@@ -90,20 +90,22 @@ number is lower, some were skipped, and each one is named on its own line:
 ```
 INFO (MainThread) [custom_components.brunata.api] Meter 9912345 has meterType 7,
 which this integration does not support, so no entity is created for it.
-Supported types are [1, 2]. If this meter measures water, heat or energy
-consumption, please paste this line into
-https://github.com/MSL-DA/brunata_online/issues/39 — that code is exactly what
-is needed to add support.
+Supported types are [1, 2, 5]. If this meter measures consumption you expected
+to see in Home Assistant, please report it at
+https://github.com/MSL-DA/brunata_online/issues with this line and what the
+meter physically measures — the log can give the code, but only you can say
+what the box on the wall is.
 ```
 
 Brunata identifies each meter by a numeric type, and the integration only
 creates entities for the codes it has seen on a real account: `1` for heat cost
-allocators and `2` for water. Anything else is skipped rather than guessed at.
+allocators, `2` for water and `5` for electricity. Anything else is skipped
+rather than guessed at.
 
 If a meter you expect is missing, that line contains everything needed to add
-it — paste it into
-[issue #39](https://github.com/MSL-DA/brunata_online/issues/39) and say what
-the meter physically is.
+it — open an
+[issue](https://github.com/MSL-DA/brunata_online/issues) and paste the line,
+along with what the meter physically is.
 
 Note that this is logged at INFO, not DEBUG, so it appears in your normal log
 as well. It is written once per meter per restart, not on every poll.
