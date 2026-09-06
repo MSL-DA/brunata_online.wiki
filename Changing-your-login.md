@@ -1,104 +1,51 @@
 # Changing your Brunata login
 
-Two things about your login can change: the **password**, and the **email
-address** the account is reached under. Both are changed in the same dialog,
-and neither requires deleting the integration.
+You can change your password or move to a new email address without deleting
+the integration.
 
-## Opening the dialog
+## How
 
-1. Go to **Settings** → **Devices & services** → **Brunata**
-2. Click the three-dot menu on the integration card
-3. Choose **Reconfigure**
+1. **Settings** → **Devices & services** → **Brunata**
+2. Three-dot menu → **Reconfigure**
+3. Enter your email and password, then submit
 
-You will be asked for an email address and a password. The address field is
-filled in with the one currently stored — leave it alone if only the password
-changed.
+Nothing is saved until the login succeeds, so a mistake here doesn't break
+anything.
 
-The integration logs in with whatever you submit before it writes anything. A
-rejected password is reported in the dialog and nothing is stored, so a typo
-costs you nothing.
+## Just changing your password
 
----
+Enter your current email with the new password. This step is optional — a
+failed login also triggers Home Assistant's own re-authentication prompt — but
+doing it here is faster and doesn't wait for a failure first.
 
-## Changing the password
+## Moving to a new email address
 
-Change the password in Brunata Online first, then hand the new one over here.
+Enter the new email and its password. If the new account reports the same
+meters you already have, your sensors, devices, and history move over
+untouched — only the stored address and the integration's title change.
 
-You do not have to. The integration polls once an hour, and when a poll fails
-on the old password Home Assistant raises a **Re-authentication required**
-notification that leads to the same result. The dialog above simply saves you
-up to an hour of a broken integration and a notification about something you
-have already fixed.
-
----
-
-## Changing the email address
-
-If your Brunata account is reached under a new address, type it into the
-address field along with the password that belongs to it.
-
-The alternative — deleting the integration and setting it up again — works, but
-it **starts every meter's history from zero**. Home Assistant's long term
-statistics are tied to the entities the old integration created, and those
-disappear with it. Moving the address keeps them.
-
-### What is kept, and what changes
-
-| | |
-|---|---|
-| Sensor history and long term statistics | Kept, unbroken |
-| Entity IDs, device pages, dashboard cards, automations | Unchanged |
-| Placement labels and meter numbers | Unchanged |
-| The address stored, and the title in the integrations list | Updated to the new address |
-
-### The one requirement
-
-The new account has to report **every meter this integration already has a
-device for**. That is what makes it the same household rather than a different
-account that happens to belong to you.
-
-If even one is missing, the flow stops and nothing is changed:
+If a meter is missing, nothing changes and you'll see:
 
 > The account behind that email address does not report all the meters this
 > integration already has, so it is a different household. Nothing was changed.
 
-The reason for stopping rather than doing as much as possible: a meter the new
-account does not report would become a new sensor with a new identity, and the
-old one would be left in place with no data behind it. Nothing in the interface
-would say so, and you would find out in the Energy dashboard months later.
+This usually means a meter was replaced and Brunata gave it a new number.
+There's no way around it in that case — delete and set up the integration
+again. [Open an issue](https://github.com/MSL-DA/brunata_online/issues) if
+this happens; it hasn't been reported yet.
 
-**If you get this and you believe the account is right**, the most likely cause
-is that a meter was replaced around the same time and Brunata issued it a new
-number. There is no way to move the entry in that case — delete the integration
-and set it up again, accepting that the history starts over. Please also
-[open an issue](https://github.com/MSL-DA/brunata_online/issues): this has never
-been observed, and the log line naming the missing meters is the only thing that
-would show what Brunata did.
-
-### If the address is already in use
+If the address already belongs to another Brunata integration you have set
+up, you'll see:
 
 > That email address is already used by another Brunata integration.
 > Nothing was changed.
 
-You have two Brunata integrations set up, and the address you typed belongs to
-the other one. Remove that one first if it is the one you no longer want.
-
 ---
 
 > [!NOTE]
-> **The re-authentication dialog is not the same thing**
->
-> When credentials stop working, Home Assistant opens a dialog of its own that
-> also asks for an address and a password. That one only accepts the address
-> already stored — entering a different one aborts with *This email belongs to
-> a different account*.
->
-> That is deliberate. It appears on its own, unasked, so an address typed into
-> it is far more often a mistake than a decision. Moving to a new address is a
-> decision, and it is made in the **Reconfigure** dialog, which you open
-> yourself.
-
----
+> The dialog that pops up on its own when a login fails (**re-authentication**)
+> can only fix your password, not your email — it will reject a different
+> address. To move to a new email, use **Reconfigure** instead.
 
 ## Related
 
