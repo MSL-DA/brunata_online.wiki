@@ -1,5 +1,6 @@
+### brunata_online
 <details>
-<summary><a href="Home">Home</a></summary>
+<summary><a href="Home"><b>Home</b></a></summary>
 
 - [What this integration does](Home#what-this-integration-does)
 - [Wiki pages](Home#wiki-pages)
@@ -7,7 +8,7 @@
 
 </details>
 <details>
-<summary><a href="Using-the-sensors">Using the sensors</a></summary>
+<summary><a href="Using-the-sensors"><b>Using the sensors</b></a></summary>
 
 - [Graph shows 0 right after setup](Using-the-sensors#graph-shows-0-right-after-setup)
 - [Which sensors work in the Energy dashboard](Using-the-sensors#which-sensors-work-in-the-energy-dashboard)
@@ -15,7 +16,7 @@
 
 </details>
 <details>
-<summary><a href="Changing-your-login">Changing your login</a></summary>
+<summary><a href="Changing-your-login"><b>Changing your login</b></a></summary>
 
 - [How](Changing-your-login#how)
 - [Just changing your password](Changing-your-login#just-changing-your-password)
@@ -24,7 +25,7 @@
 
 </details>
 <details>
-<summary><a href="Sensor-availability">Sensor availability</a></summary>
+<summary><a href="Sensor-availability"><b>Sensor availability</b></a></summary>
 
 - [When a sensor is unavailable](Sensor-availability#when-a-sensor-is-unavailable)
 - [A sensor stopped updating, with a warning in the log](Sensor-availability#a-sensor-stopped-updating-with-a-warning-in-the-log)
@@ -33,7 +34,7 @@
 
 </details>
 <details>
-<summary><a href="Debugging">Debugging</a></summary>
+<summary><a href="Debugging"><b>Debugging</b></a></summary>
 
 - [Which one do I need?](Debugging#which-one-do-i-need)
 - [Downloading diagnostics](Debugging#downloading-diagnostics)
