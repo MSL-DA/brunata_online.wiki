@@ -1,70 +1,57 @@
 # Debugging and diagnostics
 
-When something looks wrong, there are two things you can hand over: a **diagnostics report** and a **debug log**.
-
-A diagnostics report is a snapshot of what the integration currently knows — which meters it found, what units it resolved them to, whether the last update succeeded. It takes one click and never contains your password.
-
-A debug log is a recording of what the integration *did* over a period of time. You need it when the snapshot looks fine but something still misbehaves, or when the integration fails before there is anything to snapshot.
+Two things you can attach to an issue: a **diagnostics report** (a snapshot of
+what the integration currently knows) and a **debug log** (a recording of
+what it did over time). You need the log when the snapshot looks fine but
+something still misbehaves, or when the integration fails before there's
+anything to snapshot.
 
 ## Which one do I need?
 
 | What you're seeing | What to attach |
 | --- | --- |
 | A meter is missing from Home Assistant entirely | Debug log — see [Why a meter might be missing](#why-a-meter-might-be-missing) |
-| A meter is there but has the wrong name, unit or number of decimals | Diagnostics |
-| A sensor shows the wrong value, or a value that stopped updating | Diagnostics |
-| A warning about a meter "reporting a decrease" | Neither — see [A sensor stopped updating](https://github.com/MSL-DA/brunata_online/wiki/Using-the-sensors#a-sensor-stopped-updating-and-theres-a-warning-in-the-log) |
+| A meter has the wrong name, unit or number of decimals | Diagnostics |
+| A sensor shows the wrong value, or stopped updating | Diagnostics |
+| A warning about a meter "reporting a decrease" | Neither — see [Sensor availability](https://github.com/MSL-DA/brunata_online/wiki/Sensor-availability#a-sensor-stopped-updating-with-a-warning-in-the-log) |
 | Setup fails, or the integration keeps asking you to log in again | Debug log |
 | The integration fails to start after a Home Assistant update | Debug log |
-| Any other warning in the log that you don't understand | Debug log, plus the warning itself |
+| Any other warning you don't understand | Debug log, plus the warning itself |
 | Anything you can't categorise | Both |
 
 ## Downloading diagnostics
 
-1. Go to **Settings** → **Devices & services** → **Brunata**
-2. Click the three-dot menu on the integration card
-3. Choose **Download diagnostics**
+**Settings** → **Devices & services** → **Brunata** → three-dot menu →
+**Download diagnostics**. The same button on an individual device produces
+the identical report — there's one report for the whole account.
 
-The same button also appears on each individual device. It produces the identical report — this integration provides one report for the whole account, and Home Assistant offers it in both places.
+It contains your Home Assistant/OS/Python versions, other installed custom
+integrations, whether the last update succeeded, Brunata's full lookup
+tables, whether tokens are currently held (yes/no only), and one entry per
+meter (ID, type, unit, latest value, reading date, placement, mounting date,
+decimals, transmitting status).
 
-### What the report contains
-
-- Your Home Assistant version, operating system, architecture and Python version
-- A list of every custom integration you have installed, with versions
-- Whether the last update succeeded, the last error if there was one, and how many meters were found
-- The full lookup tables fetched from Brunata: every meter type and every measurement unit Brunata can express, not only the ones your meters use
-- Whether an access token and a refresh token are currently held — as yes/no, never the tokens themselves
-- One entry per meter: internal meter ID, type, unit, latest value, reading date, placement (the room label from Brunata), mounting date, decimal places and whether the meter is transmitting
-
-### What is removed
-
-Your **email address**, your **password** and your **meter numbers** are replaced with `**REDACTED**` before the file is written.
-
-What remains is the room labels you have in Brunata Online and your meter readings. That is not sensitive in the way a password is, but it is yours — have a look at the file before attaching it if you'd rather not publish it.
+**Your email, password and meter numbers are redacted automatically.** Room
+labels and readings are not — have a look at the file first if you'd rather
+not publish them.
 
 ## Enabling debug logging
 
-1. Go to **Settings** → **Devices & services** → **Brunata**
-2. Click the three-dot menu on the integration card
-3. Choose **Enable debug logging**
-4. Reproduce the problem
-5. Open the same menu and choose **Disable debug logging**
-
-Home Assistant downloads a file named `home-assistant_brunata_<timestamp>.log` when you turn it off. It covers everything logged while debug logging was on — including lines from other integrations, not only Brunata's.
+**Settings** → **Devices & services** → **Brunata** → three-dot menu →
+**Enable debug logging** → reproduce the problem → same menu → **Disable
+debug logging**. Home Assistant then offers a log file for download, covering
+everything logged while it was on — including other integrations, not just
+Brunata's.
 
 > [!NOTE]
-> **Nothing is logged between updates**
->
-> This is the part that makes people think the button is broken. The integration only writes to the log when it fetches data from Brunata, and it does that once an hour, at a fixed time between 58 minutes 30 seconds and 59 minutes 30 seconds past — the exact second is chosen automatically per installation and stays the same afterwards. Turn debug logging on right after that window and the log stays silent for most of the next hour. That is not a fault — there is simply nothing happening.
+> **Nothing is logged between updates.** The integration only writes to the
+> log when it polls Brunata, once an hour. Turning debug logging on right
+> after a poll means the log stays silent for most of the next hour — that's
+> expected, not a fault.
 
-To force an update immediately:
-
-1. Go to **Settings** → **Tools** → **Actions**
-2. Pick the action **Home Assistant Core Integration: Update entity**
-3. Choose any Brunata sensor as the target
-4. Click **Perform action**
-
-Within a second or two the log should fill with lines like these:
+To force an update immediately instead of waiting: **Settings** → **Tools**
+→ **Actions** → **Home Assistant Core Integration: Update entity** → pick any
+Brunata sensor → **Perform action**. Within a second or two you should see:
 
 ```
 DEBUG (MainThread) [custom_components.brunata.api] Brunata returned 8 raw item(s)
@@ -73,19 +60,14 @@ DEBUG (MainThread) [custom_components.brunata.api] Parsed 8 meters from Brunata
 DEBUG (MainThread) [custom_components.brunata] Finished fetching brunata data in 0.243 seconds (success: True)
 ```
 
-If you see those, debug logging is working. Now reproduce whatever you were investigating.
+If you see those, debug logging is working — now reproduce whatever you were
+investigating.
 
 ### Why a meter might be missing
 
-Compare the two counts in the lines above:
-
-```
-Brunata returned 8 raw item(s)
-Parsed 8 meters from Brunata
-```
-
-When they match, every meter Brunata sent became a sensor. When the second
-number is lower, some were skipped, and each one is named on its own line:
+Compare the two counts above: `Brunata returned 8 raw item(s)` vs. `Parsed 8
+meters from Brunata`. When they match, every meter became a sensor. When the
+second number is lower, each skipped meter is named on its own line:
 
 ```
 INFO (MainThread) [custom_components.brunata.api] Meter 9912345 has meterType 7,
@@ -97,36 +79,28 @@ meter physically measures — the log can give the code, but only you can say
 what the box on the wall is.
 ```
 
-Brunata identifies each meter by a numeric type, and the integration only
-creates entities for the codes it has seen on a real account: `1` for heat cost
-allocators, `2` for water and `5` for electricity. Anything else is skipped
-rather than guessed at.
+The integration only creates entities for meter types it has confirmed on a
+real account: `1` (heat cost allocator), `2` (water), `5` (electricity).
+Anything else is skipped rather than guessed at. This line is logged at INFO
+(so it's in your normal log too), once per meter per restart.
 
-If a meter you expect is missing, that line contains everything needed to add
-it — open an
-[issue](https://github.com/MSL-DA/brunata_online/issues) and paste the line,
-along with what the meter physically is.
-
-Note that this is logged at INFO, not DEBUG, so it appears in your normal log
-as well. It is written once per meter per restart, not on every poll.
-
-A skipped meter will **not** appear in a diagnostics report: it is dropped
-before the integration builds its list of meters, so there is nothing in the
-snapshot to look at. The debug log is the only place it shows up.
+If a meter you expect is missing, open an
+[issue](https://github.com/MSL-DA/brunata_online/issues) with that line and
+what the meter physically is. Note that a skipped meter won't appear in a
+diagnostics report — it's dropped before that snapshot is built, so the debug
+log is the only place it shows up.
 
 ### What the debug log contains
 
-No password, no tokens and no email address are ever written to the log. Meter IDs, meter types, raw unit indexes and readings are. Your meter number appears only in the line logged when a meter is replaced.
-
-You can then download the full log from **Settings** → **System** → **Logs** → **Download logs**.
+No password, token or email is ever logged. Meter IDs, meter types, raw unit
+indexes and readings are — a meter number appears only in the line logged
+when that meter is replaced. Download the full log from **Settings** →
+**System** → **Logs** → **Download logs**.
 
 ## Reporting a problem
 
-Open an issue at [MSL-DA/brunata_online/issues](https://github.com/MSL-DA/brunata_online/issues) and include:
-
-- What you expected to happen, and what happened instead
-- Your Home Assistant version and the integration version
-- The diagnostics report, the debug log, or both
-- Whether it used to work, and what changed if you know
-
-Issues are public. Check attached files before uploading them.
+Open an issue at
+[MSL-DA/brunata_online/issues](https://github.com/MSL-DA/brunata_online/issues)
+with what you expected vs. what happened, your Home Assistant and integration
+versions, the diagnostics report and/or debug log, and whether it used to
+work. Issues are public — check attached files before uploading.
