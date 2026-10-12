@@ -1,8 +1,13 @@
 # Using the sensors in Home Assistant
 
-Each Brunata meter is a sensor showing the **cumulative reading** — the same
-number as on the physical meter, not a per-period usage value. Home Assistant
-calculates hourly/daily/monthly consumption from that number automatically.
+Each Brunata meter is a device with two sensors:
+
+| Sensor | What it shows |
+|---|---|
+| **Consumption** | The **cumulative reading** — the same number as on the physical meter, not a per-period usage value. Home Assistant calculates hourly/daily/monthly consumption from that number automatically. |
+| **Latest reading** | When Brunata's latest reading was taken, including the time. Listed under *Diagnostic* on the device page. See [Sensor availability](Sensor-availability#telling-stale-data-from-fresh-data). |
+
+That is why the integration page shows two entities per meter.
 
 The integration checks Brunata once an hour, but Brunata doesn't necessarily
 have new data every hour — how often depends on your building's metering
