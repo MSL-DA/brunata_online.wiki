@@ -31,10 +31,18 @@ costs nothing by comparison.
 
 ## A sensor stopped updating, with a warning in the log
 
-Meter readings should only go up. A drop is only accepted if it's a real
-meter replacement or a heat cost allocator's reset on 1 January (which can be
-reported days or weeks late — that's normal). Any other drop is rejected to
-protect your statistics, and logged once:
+Meter readings should only go up. A drop is only accepted in two cases:
+
+- **The meter was replaced.** Brunata reports a new mounting date or meter
+  number.
+- **A heat cost allocator had its annual reset.** The reset date follows your
+  building's billing period, so it is not 1 January for everyone. A drop
+  across 1 January is accepted straight away. A drop on any other date is
+  checked against Brunata's own consumption figures first, which takes one
+  extra request in the background; the sensor keeps its old value until the
+  answer arrives.
+
+Any other drop is rejected to protect your statistics, and logged once:
 
 ```
 Meter 12345 reported a decrease (312.5 -> 0.4 on 2026-11-10) that is neither a
@@ -51,53 +59,59 @@ Brunata still shows the high value, the integration did the right thing.
 
 ## Telling stale data from fresh data
 
-Every sensor carries these attributes:
+Each meter has a **Latest reading** sensor showing when Brunata's latest
+reading was taken, including the time — for example *2 hours ago*. It is
+listed under *Diagnostic* on the meter's device page. If the consumption value
+looks normal but *Latest reading* has stopped advancing, the data is stale.
 
-| Attribute | What it is |
-|---|---|
-| `reading_date` | The date of the last reading Brunata returned |
-| `placement` | The label you set on the meter in Brunata Online |
-| `transmitting` | Whether Brunata considers the meter to be reporting |
-
-If the sensor value looks normal but `reading_date` has stopped advancing,
-the data is stale. Check it under **Settings → Tools → States**, or add it to
-a card:
+To show it on a dashboard:
 
 ```yaml
 type: entities
 entities:
-  - entity: sensor.YOUR_METER_consumption
-    type: attribute
-    attribute: reading_date
-    name: Last reading
+  - entity: sensor.YOUR_METER_latest_reading
 ```
+
+It shows Brunata's latest reading even when the consumption sensor rejected
+that reading's value (see above), so it answers one question only: when did
+the meter last report.
+
+The consumption sensor also carries these attributes:
+
+| Attribute | What it is |
+|---|---|
+| `reading_date` | The date (without the time) of the last reading Brunata returned |
+| `placement` | The label you set on the meter in Brunata Online |
+| `transmitting` | Whether Brunata considers the meter to be reporting |
 
 > [!NOTE]
 > **Finding your entity ID**
 >
 > Home Assistant builds it from the device name, so it follows the placement
 > label: a meter shown as `Water - Bathroom (Cold)` becomes
-> `sensor.water_bathroom_cold_consumption`. Look yours up under **Settings →
+> `sensor.water_bathroom_cold_consumption` and
+> `sensor.water_bathroom_cold_latest_reading`. The last part follows the
+> language Home Assistant was set to when the entity was created, so it may
+> differ. Look yours up under **Settings →
 > Tools → States** rather than guessing — the ID is fixed when the entity is
 > first created and doesn't change if you rename the meter later.
 
 ### Alerting on stale data
 
-Use a template sensor on `reading_date` rather than on availability:
+Use a template sensor on *Latest reading* rather than on availability:
 
 ```yaml
 template:
   - binary_sensor:
       - name: "Brunata readings stale"
         state: >
-          {% set last = state_attr('sensor.YOUR_METER_consumption',
-                                   'reading_date') %}
-          {{ last is not none and
-             (now().date() - (last | as_datetime).date()).days > 7 }}
+          {% set entity = 'sensor.YOUR_METER_latest_reading' %}
+          {{ has_value(entity) and
+             now() - as_datetime(states(entity)) > timedelta(days=7) }}
 ```
 
-The `is not none` check matters: a meter that has never reported has no
-`reading_date`, and the template would otherwise error. Adjust the threshold
+The `has_value` check matters: a meter that has never reported has no
+reading time, and the template would otherwise error. Adjust the threshold
 to your meter — heat cost allocators and water meters can report only every
 few days, so too short a threshold gives false alarms.
 
