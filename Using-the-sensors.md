@@ -31,14 +31,15 @@ correct value — the graph fills in once Brunata delivers a second reading.
 | Water | ✅ Yes |
 | Electricity | ✅ Yes |
 | Heat cost allocator | ❌ No — Brunata reports these in unitless "allocation units", not kWh or m³ |
+| Heat meter | ✅ Yes — add it under *Gas consumption* |
 
 Heat cost allocators still work as normal sensors — history graphs,
 statistics, automations — they just can't be added as an Energy dashboard
 source.
 
-**To add a water or electricity meter:** **Settings** → **Dashboards** →
-**Energy** → **Add** under *Water consumption* or *Electricity grid* → select
-the Brunata sensor → **Save**.
+**To add a water, electricity or heat meter:** **Settings** → **Dashboards** →
+**Energy** → **Add** under *Water consumption*, *Electricity grid* or *Gas
+consumption* → select the Brunata sensor → **Save**.
 
 ---
 
