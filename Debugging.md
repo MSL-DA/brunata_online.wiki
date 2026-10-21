@@ -28,8 +28,10 @@ the identical report — there's one report for the whole account.
 It contains your Home Assistant/OS/Python versions, other installed custom
 integrations, whether the last update succeeded, Brunata's full lookup
 tables, whether tokens are currently held (yes/no only), and one entry per
-meter (ID, type, unit, latest value, reading date, placement, mounting date,
-decimals, transmitting status).
+meter with every field the integration holds for it: ID, number, name, type
+(both Brunata's numeric code and the name it resolves to), unit, latest
+value, reading date, full reading timestamp, placement, mounting date,
+decimals, transmitting status and allocation unit.
 
 **Your email, password and meter numbers are redacted automatically.** Room
 labels and readings are not — have a look at the file first if you'd rather
@@ -54,9 +56,9 @@ To force an update immediately instead of waiting: **Settings** → **Tools**
 Brunata sensor → **Perform action**. Within a second or two you should see:
 
 ```
-DEBUG (MainThread) [custom_components.brunata.api] Brunata returned 8 raw item(s)
-DEBUG (MainThread) [custom_components.brunata.api] Item 0: meterId=7822806 meterType=2 unit='8' decimals=3 transmitting=True has reading=True
-DEBUG (MainThread) [custom_components.brunata.api] Parsed 8 meters from Brunata
+DEBUG (MainThread) [custom_components.brunata.api.parse] Brunata returned 8 raw item(s)
+DEBUG (MainThread) [custom_components.brunata.api.parse] Item 0: meterId=7822806 meterType=2 unit='8' decimals=3 transmitting=True has reading=True
+DEBUG (MainThread) [custom_components.brunata.api.parse] Parsed 8 meters from Brunata
 DEBUG (MainThread) [custom_components.brunata] Finished fetching brunata data in 0.243 seconds (success: True)
 ```
 
@@ -70,9 +72,9 @@ meters from Brunata`. When they match, every meter became a sensor. When the
 second number is lower, each skipped meter is named on its own line:
 
 ```
-INFO (MainThread) [custom_components.brunata.api] Meter 9912345 has meterType 7,
+INFO (MainThread) [custom_components.brunata.api.parse] Meter 9912345 has meterType 7,
 which this integration does not support, so no entity is created for it.
-Supported types are [1, 2, 5]. If this meter measures consumption you expected
+Supported types are [1, 2, 5, 6]. If this meter measures consumption you expected
 to see in Home Assistant, please report it at
 https://github.com/MSL-DA/brunata_online/issues with this line and what the
 meter physically measures — the log can give the code, but only you can say
@@ -80,9 +82,12 @@ what the box on the wall is.
 ```
 
 The integration only creates entities for meter types it has confirmed on a
-real account: `1` (heat cost allocator), `2` (water), `5` (electricity).
-Anything else is skipped rather than guessed at. This line is logged at INFO
-(so it's in your normal log too), once per meter per restart.
+real account: `1` (heat cost allocator), `2` (water), `5` (electricity) and
+`6` (heat meter). Anything else is skipped rather than guessed at.
+
+This line is logged at INFO, once per meter per restart. Home Assistant's
+default log level is `warning`, so it does **not** appear in your normal log —
+you only see it with debug logging switched on.
 
 If a meter you expect is missing, open an
 [issue](https://github.com/MSL-DA/brunata_online/issues) with that line and
