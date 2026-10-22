@@ -13,7 +13,7 @@ A custom Home Assistant integration for **Brunata Online** accounts — track wa
 - Names devices after the placement you set in Brunata Online, so a meter appears as `Water - Bathroom (Cold)` rather than its bare meter ID
 - Groups sensors under devices for a clean dashboard: each meter is one device with a consumption sensor and a *Latest reading* timestamp sensor
 - Uses standard Home Assistant device classes and state classes, with full `Long Term Statistics support`
-- Polls Brunata once an hour at a fixed time between xx:58:30 and xx:59:29, chosen automatically per installation and unchanged afterwards
+- Polls Brunata once an hour at a fixed time between xx:59:15 and xx:59:44, chosen automatically per installation and unchanged afterwards
 
 For installation instructions and general setup, see the [README](https://github.com/MSL-DA/brunata_online#readme). This wiki covers usage details that go beyond what fits in the README.
 
