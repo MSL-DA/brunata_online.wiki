@@ -57,7 +57,7 @@ Brunata sensor → **Perform action**. Within a second or two you should see:
 
 ```
 DEBUG (MainThread) [custom_components.brunata.api.parse] Brunata returned 8 raw item(s)
-DEBUG (MainThread) [custom_components.brunata.api.parse] Item 0: meterId=7822806 meterType=2 unit='8' decimals=3 transmitting=True has reading=True
+DEBUG (MainThread) [custom_components.brunata.api.parse] Item 0: meterId=7822806 meterType=2 unit='8' decimals=3 transmitting=True value=151.037 latestReadingDate='2026-10-21T16:53:00+02:00'
 DEBUG (MainThread) [custom_components.brunata.api.parse] Parsed 8 meters from Brunata
 DEBUG (MainThread) [custom_components.brunata] Finished fetching brunata data in 0.243 seconds (success: True)
 ```
