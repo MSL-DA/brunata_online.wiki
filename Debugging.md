@@ -72,7 +72,7 @@ meters from Brunata`. When they match, every meter became a sensor. When the
 second number is lower, each skipped meter is named on its own line:
 
 ```
-INFO (MainThread) [custom_components.brunata.api.parse] Meter 9912345 has meterType 7,
+WARNING (MainThread) [custom_components.brunata.api.parse] Meter 9912345 has meterType 7,
 which this integration does not support, so no entity is created for it.
 Supported types are [1, 2, 5, 6]. If this meter measures consumption you expected
 to see in Home Assistant, please report it at
@@ -85,15 +85,14 @@ The integration only creates entities for meter types it has confirmed on a
 real account: `1` (heat cost allocator), `2` (water), `5` (electricity) and
 `6` (heat meter). Anything else is skipped rather than guessed at.
 
-This line is logged at INFO, once per meter per restart. Home Assistant's
-default log level is `warning`, so it does **not** appear in your normal log —
-you only see it with debug logging switched on.
+This line is logged as a warning, once per meter per restart, so it appears in
+your normal log without debug logging.
 
 If a meter you expect is missing, open an
 [issue](https://github.com/MSL-DA/brunata_online/issues) with that line and
 what the meter physically is. Note that a skipped meter won't appear in a
-diagnostics report — it's dropped before that snapshot is built, so the debug
-log is the only place it shows up.
+diagnostics report — it's dropped before that snapshot is built, so the log
+is the only place it shows up.
 
 ### What the debug log contains
 
