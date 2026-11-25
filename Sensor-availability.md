@@ -47,7 +47,8 @@ Any other drop is rejected to protect your statistics, and logged once:
 ```
 Meter 12345 reported a decrease (312.5 -> 0.4 on 2026-11-10) that is neither a
 replacement nor an annual reset — keeping the previous value. If the meter
-really was reset, check it in Brunata Online.
+really was reset, check it in Brunata Online. Further rejections will not be
+logged until a reading is accepted again.
 ```
 
 **What to do:** check the reading in Brunata Online. If it matches the low
@@ -112,8 +113,8 @@ template:
 
 The `has_value` check matters: a meter that has never reported has no
 reading time, and the template would otherwise error. Adjust the threshold
-to your meter — heat cost allocators and water meters can report only every
-few days, so too short a threshold gives false alarms.
+to your meter — readings usually arrive a couple of hours to a day apart, so
+keep the threshold well above a day to avoid false alarms.
 
 The `transmitting` attribute is Brunata's own view of whether the meter is
 reporting, and usually goes stale before the date does.
