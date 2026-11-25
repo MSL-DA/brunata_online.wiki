@@ -44,8 +44,8 @@ up, you'll see:
 
 > [!IMPORTANT]
 > The dialog that pops up on its own when a login fails (**re-authentication**)
-> can only fix your password, not your email — it will reject a different
-> address. To move to a new email, use **Reconfigure** instead.
+> only asks for your password; it shows the email address it applies to. To
+> move to a new email, use **Reconfigure** instead.
 
 ## Related
 
